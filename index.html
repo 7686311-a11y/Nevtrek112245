@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио Олега. ИИ-помощники, боты и автоматизация рабочих процессов.">
+  <title>Мои работы · Олег</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.6 system-ui, sans-serif;
+      background: #100e0c;
+      color: #f9f0e2;
+      --muted: #d3c4b1;
+      --accent: #ffbf70;
+      --line: #52402c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 70% 0, #302016, transparent 44rem); }
+    main { max-width: 70rem; margin: auto; padding: 0 clamp(1.25rem, 5vw, 4rem) 4rem; }
+    header { padding: clamp(3rem, 8vw, 7rem) 0 2.75rem; }
+    header p { max-width: 38rem; font-size: clamp(1rem, 2.4vw, 1.3rem); }
+    h1, h2 { margin: 0; line-height: 1.15; }
+    h1 { font-size: clamp(3rem, 9vw, 6.5rem); letter-spacing: -.06em; }
+    h2 { font-size: 1.5rem; }
+    p { margin: .8rem 0 0; color: var(--muted); }
+    .project-type { margin: 0 0 .65rem; color: var(--accent); font-size: .85rem; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+    article { padding: clamp(1.25rem, 3vw, 2rem); background: #1c1713; border: 1px solid var(--line); border-radius: .75rem; }
+    .featured { grid-column: 1 / -1; border-color: #93683d; background: linear-gradient(110deg, #392719, #1c1713 75%); }
+    .featured h2 { font-size: clamp(1.8rem, 5vw, 3rem); }
+    .featured p { max-width: 43rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { color: #ffe2bb; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Мои работы</h1>
+      <p>Меня зовут Олег. Делаю ИИ-помощников, ботов и веб-инструменты для автоматизации рабочих процессов.</p>
+    </header>
+    <section class="projects" aria-label="Проекты">
+      <article class="featured">
+        <p class="project-type">ИИ-помощник</p>
+        <h2>Джарвис</h2>
+        <p>Принимает текстовые и голосовые задачи из Telegram. Помогает вносить изменения в код через отдельные ветки Git, запускать проверки и готовить отчёты. Через пульт можно проверить состояние серверных ботов, открыть журналы и перезапустить сервис.</p>
+      </article>
+      <article>
+        <p class="project-type">Веб-приложение · Telegram</p>
+        <h2>Автопарк PRO</h2>
+        <p>Учёт смен, путевых листов и заправок. Менеджер работает в веб-приложении, а водитель получает задачи и сообщает о поломках с телефона.</p>
+        <div class="links"><a href="https://autopark-pro.ru/">Открыть сайт</a><a href="https://autopark-pro.ru/m/">Версия для водителя</a></div>
+      </article>
+      <article>
+        <p class="project-type">Telegram</p>
+        <h2>Парикмахерская 111</h2>
+        <p>Клиент выбирает услугу, мастера и время, получает напоминание и может отменить запись. У мастера своё расписание, у администратора — настройки и статистика.</p>
+        <div class="links"><a href="https://t.me/Parberschop_111_bot">Открыть бота в Telegram</a></div>
+      </article>
+      <article>
+        <p class="project-type">OCR · Telegram</p>
+        <h2>Курьер OCR</h2>
+        <p>Прототип для проверки документов курьеров. Tesseract предлагает даты по фотографии, пользователь подтверждает срок действия, администратор проверяет заявку. Отчёт по срокам выгружается в Excel.</p>
+      </article>
+      <article>
+        <p class="project-type">MAX</p>
+        <h2>Каталог дверей</h2>
+        <p>Бот показывает модели, помогает подобрать дверь и передаёт заявку менеджеру. Администратор редактирует карточки с фотографиями, а покупатель может собрать вариант в мини-приложении.</p>
+      </article>
+      <article>
+        <p class="project-type">Обработка видео</p>
+        <h2>Джексон</h2>
+        <p>Получает ссылку на YouTube, извлекает субтитры или распознаёт речь. Готовит краткий пересказ и сохраняет материалы в каталог по темам.</p>
+      </article>
+      <article>
+        <p class="project-type">Сбор и обработка новостей</p>
+        <h2>AI News Digest</h2>
+        <p>Собирает новости из лент, Telegram и YouTube. Формирует подборку, поддерживает поиск по материалам и озвучивание дайджеста.</p>
+      </article>
+      <article>
+        <p class="project-type">n8n · Telegram</p>
+        <h2>Помощник ЕГЭ</h2>
+        <p>Уточняет запрос ученика, структурирует заявку и отправляет её подходящему репетитору. Администратор видит очередь и может вручную обработать заявку.</p>
+      </article>
+      <article>
+        <p class="project-type">Godot</p>
+        <h2>Патруль</h2>
+        <p>Игра для компьютера с гаражом, настройками и таблицей рекордов. Из главного меню можно запустить вторую игру «Поймай воров».</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
