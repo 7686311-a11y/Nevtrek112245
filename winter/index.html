@@ -1,70 +1,270 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><title>Север • Зимний ассортимент</title>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><title>Север · Зимний ассортимент за 30 дней</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#152b45;font:16px/1.48 system-ui,sans-serif}main,header{width:min(1130px,94%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:20px 0}strong{font-size:21px}small,.muted,footer{color:#526980;font-size:14px}button,input{font:inherit;color:inherit;border:1px solid #d5dfea;border-radius:10px;background:white;padding:10px 14px;max-width:100%}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:#1862cd;background:#edf6ff}button:disabled{opacity:.55;cursor:default}.primary{background:#1857c8;color:white;border:none;padding:13px 20px}.primary:hover{background:#1349a8}.hero{position:relative;background:linear-gradient(115deg,#102947,#1d5181);color:white;overflow:hidden;padding:30px;border-radius:20px}.hero svg{position:absolute;right:0;bottom:0;width:48%;max-height:100%}.hero div{position:relative}.hero small{color:#c2e9ff;letter-spacing:2px;font-weight:700}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;margin:6px 0}h2{font-size:22px}h3{font-size:17px}.stats,.layout,.fields{display:grid;gap:14px;margin:16px 0}.stats{grid-template-columns:repeat(4,1fr)}.layout{grid-template-columns:34% 1fr;align-items:start}.panel,.stat{background:white;border:1px solid #e0e7ef;border-radius:17px;padding:22px;min-width:0}.stat{padding:16px 20px}.stat b{display:block;font-size:26px}.item{display:block;text-align:left;width:100%;margin:10px 0;padding:14px;font-size:16px}.item small{display:block;font-weight:400;margin:3px 0 8px}.active{background:#eff6ff;border-color:#3072da;color:#154fa6}.tag{display:inline-block;font-size:13px;color:#156544;background:#def5e9;border-radius:7px;padding:4px 9px;font-weight:600}.warn{background:#fff0da;color:#904400}.bad{background:#ffebea;color:#9e3334}nav{justify-content:start;gap:6px;margin:18px 0}nav button{padding:9px 12px}.box,blockquote{background:#f2f6fb;border-radius:12px;padding:16px;margin:14px 0}blockquote{border-left:4px solid #efa633;background:#fff6e7}.fields{grid-template-columns:repeat(3,1fr)}label{font-size:14px}input{display:block;width:100%;margin-top:6px}footer{padding:4px 0 30px}.line{padding:10px 0;border-bottom:1px solid #e5eaf1}#detail{scroll-margin-top:10px}.price{font-size:25px;font-weight:700}summary{cursor:pointer;font-weight:600}details{margin:16px 0}p:last-child{margin:0}button:focus-visible,input:focus-visible{outline:3px solid #68b0ff}
-@media(max-width:760px){.layout,.stats,.fields{grid-template-columns:1fr 1fr;gap:8px}.layout{grid-template-columns:1fr}.hero{padding:22px}.hero svg{opacity:.38;width:80%}.stat,.panel{padding:14px}.stat b{font-size:22px}.item{margin:6px 0;padding:10px}.item small{display:none}header{gap:5px}nav button{flex:auto}.item .tag{display:block;width:fit-content;margin-top:5px}}
-</style>
-<header><strong><span style="color:#1965c8">❄</span> СЕВЕР</strong><small>Демо Олега · ноябрь</small><button onclick="resetDemo()">Начать заново</button></header>
-<main><section class="hero"><svg viewBox="0 0 500 190" aria-hidden="true"><circle cx="369" cy="64" r="41" fill="#ffdb9e"/><path fill="#6fa5ce" d="M0 190L125 69 190 133 290 38 390 115 485 48 530 99V190"/><path fill="#e4f5ff" d="M78 116L125 69 163 107 123 92 112 107 110 96ZM225 100L290 38 361 93 308 74 311 87 281 64 264 87 269 72ZM445 76L485 48 508 74 482 61Z"/><path fill="#356896" d="M0 190L190 112 320 160 500 81V190"/><path fill="#123458" d="M0 190L280 158 500 123V190"/><g fill="#112f50" id="trees"></g></svg><div><small>УПРАВЛЕНИЕ КАТАЛОГОМ</small><h1>Зимний ассортимент</h1>От прайса поставщика до первого заказа</div></section>
-<section class="stats" id="stats"></section>
-<div class="layout"><aside class="panel"><h2>Прайс поставщиков</h2><p class="muted">Выберите товар для проверки</p><div id="list"></div><details><summary>Как пройти демо</summary><p>Начните со щётки. Сравните договор с письмом, запросите исправление и подтвердите согласие. Проверьте расчёт, опубликуйте карточку и оформите пробный заказ.</p></details><button onclick="downloadReport()">Скачать отчёт CSV</button> <button style="margin-top:10px" onclick="saveCopy()">Скачать демо для работы без интернета</button></aside>
-<section class="panel" id="detail"></section></div>
-<footer>Автономный пример на JavaScript. Все компании и документы вымышлены. Проверки работают по заданным правилам. Письма, публикации и заказы остаются в этой вкладке. Обновление страницы сбросит демо.</footer></main>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#142e40;font:16px/1.45 Arial,sans-serif;--green:#006b60;--line:#dfe6e8;--muted:#52687a}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cedadd;background:white;border-radius:9px;padding:11px 14px;max-width:100%}button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600;transition:.16s}button:hover{background:#e8f4f1;border-color:#78afa7}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #edab50}.primary,.primary:hover{background:#00685c;color:white;border-color:transparent}.primary:hover{background:#005045}.mint,.mint:hover{background:#9af1d3;border:0;color:#103d39;font-size:16px;padding:14px 20px}.mint:hover{background:white}.link{color:var(--green);background:none;border:none;padding:7px 0}.row,nav,header,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header{background:white;border-bottom:1px solid var(--line);padding:0 max(4%,calc(50% - 610px));min-height:74px}.brand{font-size:23px;letter-spacing:2px;font-weight:800;display:flex;align-items:center;gap:10px}nav{gap:4px}nav button{border:0;color:var(--muted);padding:10px 15px}nav .on,.on{background:#e4f5ef;color:#006558}main,footer{width:min(92%,1220px);margin:24px auto}footer{color:var(--muted);font-size:14px;padding-bottom:24px}small,.sub,label{color:var(--muted);font-size:14px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(29px,3.3vw,46px);letter-spacing:-1.5px;line-height:1.07}h2{font-size:21px;letter-spacing:-.45px}h3{font-size:17px}p:last-child,.row h2,.row h3{margin:0}.hero{border-radius:22px;background:#102f42;position:relative;overflow:hidden;color:white;isolation:isolate}.hero article{padding:32px 38px;width:61%}.hero p{color:#d4e8eb;max-width:540px;margin-bottom:20px}.hero>svg{position:absolute;bottom:0;right:0;width:62%;height:100%;z-index:-1}.kicker{font-size:12px;color:#9af1d3;letter-spacing:1.8px;font-weight:bold;margin-bottom:16px}.cards,.split,.grid{display:grid;gap:16px;margin:18px 0}.cards{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1.35fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}.panel,.stat{background:white;border:1px solid var(--line);border-radius:17px;min-width:0;padding:23px}.stat{padding:18px 21px}.stat b{display:block;margin:5px 0;font-size:clamp(22px,2.15vw,32px);letter-spacing:-.8px}.stat:first-child b,.green{color:var(--green)}.red{color:#aa3b28}.badge{display:inline-block;border-radius:7px;background:#e2f6ed;color:#08634e;font-size:13px;font-weight:600;padding:5px 9px}.amber{color:#8b5000;background:#fff1d7}.pink{color:#9f362a;background:#ffebe6}.blue{color:#21597d;background:#e5f1fd}.soft{background:#f3f6f7;color:#476076}.note{border-radius:12px;padding:15px;margin:14px 0}.rule{padding:14px 0;border-bottom:1px solid var(--line)}.rule:last-child{border:0}.rule small,td small,label{display:block}.nums{font-variant-numeric:tabular-nums}.num{text-align:right}.chart{display:block;width:100%;margin:12px 0 0}.graphline{display:flex;justify-content:space-between;gap:8px}.graphline b{display:block}.bar{height:9px;border-radius:8px;overflow:hidden;background:#e7eeef;margin:7px 0 14px}.bar div{height:100%;background:#138a76}.table{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{padding:13px 9px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--muted);font-weight:500;background:#f5f8f8}td:first-child button{text-align:left}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.tabs button{padding:8px 11px}.tabs .on{border-color:#79bcae}input,textarea,select{width:100%;margin-top:4px;font-size:16px}input[type=range]{padding:0;accent-color:var(--green)}textarea{resize:vertical}.title{margin:28px 0 16px}.title h1{font-size:32px;margin-bottom:5px}dialog{border:none;padding:24px;border-radius:18px;color:inherit;width:min(94%,660px);max-height:92dvh;overflow:auto;box-shadow:0 24px 100px #06273533}dialog::backdrop{background:#092b3cc2}body:has(dialog[open]){overflow:hidden}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:#112f40;color:white;border-radius:12px;padding:13px 20px;z-index:8;pointer-events:none}#toast:empty{display:none}.days{border-left:3px solid #269580;padding:0 15px;margin:22px 0}.days b{color:#00685c}.hero .link{color:#fff;margin-left:15px}.spark{color:#00685c;font-size:15px;font-weight:bold}.flow{display:flex;gap:3px;margin:18px 0;height:13px;border-radius:8px;overflow:hidden}.flow span{background:#008372}.flow span+span{background:#7bc7b8}.flow span:last-child{background:#f0ab61}.slot{display:flex;gap:14px;align-items:center}.ico{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;flex:none}.sec{margin-top:20px}summary{font-weight:600;font-size:14px}details p{margin-top:12px}.smallonly{display:none}
+@media(max-width:990px){nav{order:4;width:100%;justify-content:start;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}header{padding-block:12px}.split{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero article{width:75%}.hero>svg{width:59%;opacity:.68}}
+@media(max-width:620px){main,footer{margin:15px auto}.hero article{padding:22px 18px 104px;width:100%}.hero>svg{width:100%;height:145px;opacity:1}.hero p{font-size:15px}.hero .link{margin-left:10px}.mint{font-size:14px;padding:13px}.panel,dialog{padding:16px}.stat{padding:13px}.stat b{font-size:21px}.stat small{font-size:12px}.cards,.grid,.split{gap:9px;margin:12px 0}.grid{grid-template-columns:1fr}.desk{display:none}.smallonly{display:block}.brand{font-size:18px}nav{flex-wrap:wrap;gap:2px}nav button{padding:7px 8px;font-size:13px}header{gap:8px}.row{gap:8px}h2{font-size:19px}.title h1{font-size:27px}.graphline{font-size:14px}.hero h1{font-size:30px}.rule .slot{gap:9px}.rule .ico{display:none}td,th{padding:10px 6px}.num{font-size:13px}.hero .kicker{font-size:11px}.table td:first-child{white-space:normal;min-width:120px}.rule button{font-size:13px}.hero .link{display:none}.row>div{min-width:0}.stat .sub{font-size:13px}}
+</style></head><body>
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#00685c"/><path fill="#a3f6df" d="M4 25L14 9 19 17 15 23 14 19 10 25Z"/><path fill="white" d="M13 27L24 8 32 25H26L23 19 19 27Z"/></svg>СЕВЕР</div><nav id="nav"></nav><div class="row"><small class="desk">Демо Олега</small><button onclick="exportsBox()">Скачать</button></div></header>
+<main id="main"></main><footer><span>Демо Олега · Данные вымышлены. Расчёты и проверки выполняет JavaScript.<br>Изменения действуют до обновления страницы. Письма и заказы никуда не отправляются.</span><button onclick="resetAsk()">Начать заново</button></footer>
+<dialog id="modal"></dialog><div role="status" id="toast"></div>
+<template id="mountains"><svg viewBox="0 0 700 310" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#24637a"/><stop offset=".65" stop-color="#b2dddb"/><stop offset="1" stop-color="#fee5c0"/></linearGradient><linearGradient id="fog"><stop stop-color="#102f42"/><stop offset=".58" stop-color="#102f42" stop-opacity="0"/></linearGradient><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#102f42"/><stop offset=".55" stop-color="#102f42" stop-opacity="0"/></linearGradient><path id="pine" d="M0 0L-11 28 -6 25 -16 45 -9 42 -22 66 -13 62 -27 87 27 87 13 62 22 66 9 42 16 45 6 25 11 28Z"/></defs>
+<path fill="url(#sky)" d="M0 0H700V310H0Z"/><circle fill="#ffd496" cx="516" cy="103" r="48"/>
+<path fill="#74a9b6" d="M0 220L220 50 255 72 283 64 379 151 468 95 532 142 642 39 700 89V310H0Z"/>
+<path fill="#ecf9ef" d="M580 97L642 39 700 89 659 72 636 54 625 76 616 70 611 88Z"/>
+<path fill="#428498" d="M120 233L303 111 344 118 411 50 443 91 463 94 548 166 700 102V310H0Z"/>
+<path fill="#e5f7f4" d="M249 161L303 111 344 118 411 50 443 91 463 94 548 166 468 123 455 128 425 96 436 120 413 99 405 75 389 115 371 114 369 140 346 130 325 159 311 132Z"/>
+<path fill="#226179" d="M411 50L405 75 389 115 371 114 369 140 343 150 285 223 356 121Z"/>
+<path fill="#2a6a7d" d="M170 150L365 213 520 161 700 85V310H0Z"/>
+<path fill="#cce6e4" d="M225 198Q460 227 700 134V310H0Z"/>
+<g id="grove" fill="#175368"></g><path fill="#f1f7ed" d="M0 200Q355 267 700 181V310H0Z"/>
+<path fill="#80b2c0" d="M340 309Q435 243 616 216Q481 247 450 310Z"/>
+<g transform="translate(500 171)"><path fill="#9e5139" d="M0 30L31 3 66 31V54H0Z"/><path fill="#733a30" d="M65 29L111 19V45L65 54Z"/><path fill="#944731" d="M80 0H90V22H80Z"/><path fill="#203f50" d="M-10 30L30 -4 84 -8 121 17 66 36 30 6 -5 36Z"/><path fill="white" d="M-12 29L30 -8 85 -11 122 14 66 30 30 0 -10 33Z"/><path fill="#ffdb81" d="M10 32H23V45H10ZM43 32H56V45H43ZM76 32L89 29V40L76 43ZM95 28L105 26V37L95 39Z"/><path fill="#452f2b" d="M27 33H39V54H27Z"/></g>
+<path fill="#356e82" d="M700 229Q580 239 472 310H700Z"/><g fill="#10394b"><use href="#pine" transform="translate(653 90) scale(2.5)"/><use href="#pine" transform="translate(583 195) scale(1.5)"/><use href="#pine" transform="translate(330 133) scale(2.2)"/><use href="#pine" transform="translate(395 205) scale(1.4)"/><use href="#pine" transform="translate(703 53) scale(3)"/></g><path fill="url(#fog)" d="M0 0H700V310H0Z"/><path class="smallonly" fill="url(#fade)" d="M0 0H700V310H0Z"/></svg></template>
 <script>
-const originalPage='<!doctype html>'+document.documentElement.outerHTML
-function saveCopy(){
-const a=document.createElement('a')
-a.href=URL.createObjectURL(new Blob([originalPage],{type:'text/html;charset=utf-8'}))
-a.download='winter-demo.html'
-a.click()
-setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+
+const original='<!doctype html>'+document.documentElement.outerHTML
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ru-RU'),money=n=>fmt(Math.round(n))+' ₽',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`)
+const names=['Обзор','Ассортимент','Поставщики','Витрина','План на 30 дней']
+const firms=['Полюс Опт','Тайга Трейд','Снег Снаб','Ледовый двор','Альпика']
+const data=[
+['Щётка со скребком',0,'Авто','75–110 см, телескопическая ручка',1600,900,3000,24,26],
+['Пусковое устройство',0,'Авто','12 В, пусковой ток 600 А',4100,1000,6990,16,20],
+['Автомобильная лопата',0,'Авто','складная, длина 68 см',690,380,1490,18,16],
+['Чехол на лобовое стекло',0,'Авто','145 × 90 см, два крепления',390,270,990,15,14],
+['Термос 1 л',1,'Отдых','нержавеющая сталь, крышка-чашка',840,360,1750,30,25],
+['Термокружка',1,'Отдых','450 мл, клапан на крышке',550,260,1190,36,21],
+['Грелки для рук',1,'Отдых','10 пар, одноразовые',280,180,690,48,25],
+['Термос для еды',1,'Отдых','750 мл, широкое горло',960,430,1990,16,16],
+['Лопата для снега',2,'Дача','ковш 50 см, алюминиевый черенок',1100,560,1500,23,22],
+['Скрепер для снега',2,'Дача','ширина 75 см, колёса',1640,750,3190,14,20],
+['Соль для дорожек',2,'Дача','мешок 10 кг',230,380,590,38,15],
+['Скребок для крыши',2,'Дача','телескопическая штанга 4 м',1900,860,3990,19,19],
+['Ледянка',3,'Отдых','диаметр 60 см, две ручки',420,210,990,0,18],
+['Тюбинг',3,'Отдых','диаметр 100 см, две ручки',1690,740,3490,21,26],
+['Санки',3,'Отдых','металлические полозья, спинка',1280,620,2590,24,22],
+['Мини-лыжи',3,'Отдых','длина 40 см, ремешки',510,300,1190,0,9],
+['Сушилка для обуви',4,'Дом','две вставки, мощность 12 Вт',610,290,1290,32,21],
+['Конвектор',4,'Дом','1500 Вт, термостат',2600,910,4790,28,25],
+['Плед',4,'Дом','флис, размер 150 × 200 см',720,350,1590,20,12],
+['Утеплитель для окон',4,'Дом','самоклеящийся, 10 м',130,170,490,46,16],
+['Скребок для льда',1,'Авто','22 см, пластиковое лезвие',120,155,390,40,23],
+['Щётка для снега',1,'Авто','60 см, мягкая щетина',350,240,890,23,19],
+['Коврик для прихожей',4,'Дом','резиновый, 60 × 90 см',550,410,1290,18,10],
+['Лопата детская',2,'Дача','длина 70 см, пластиковая',210,230,390,12,9]]
+let rows,tab,filter,events,orders,visits,rate,phase,query,timer
+const sum=(arr,f)=>arr.reduce((a,r)=>a+f(r),0),margin=r=>r.price-r.cost-r.fees
+const status=r=>!r.ok?2:margin(r)<=0?3:!r.stock?4:r.live?1:0
+const labels=['Готово','На витрине','Нет согласия','Убыток','Нет остатка'],colors=['blue','','amber','pink','soft']
+const pick=k=>rows.filter(r=>status(r)===k),ready=()=>rows.filter(r=>status(r)<2)
+const badge=k=>`<span class="badge ${colors[k]}">${labels[k]}</span>`
+function reset(){
+ clearTimeout(timer);$('toast').textContent='';
+ rows=data.map(([name,f,cat,spec,cost,fees,price,stock,demand],id)=>({id,name,f,cat,spec,cost,fees,price,stock,demand,ok:f!==0,live:false}))
+ tab=filter=phase=0;query='';visits=12000;rate=2;orders=[];events=['Прайс проверен. 24 товара от 5 поставщиков.'];render()
 }
-const el=id=>document.getElementById(id),rub=v=>v.toLocaleString('ru-RU')+' ₽'
-el('trees').innerHTML=Array.from({length:23},(_,i)=>'<path transform="translate('+(170+i*16)+' '+(187-i*1.3)+') scale('+(0.45+(i*7%13)/16)+')" d="M0 -60L-12 -30H-7L-18 -10H-11L-22 0H22L11 -10H18L7 -30H12Z"/>').join('')
-const source=[
-['Щётка со скребком','Полюс Опт','Телескопическая ручка 75–110 см, мягкая щетина','Можно дотянуться до середины крыши автомобиля, а скребком очистить стёкла от наледи.',1600,900,3000,12,0],
-['Термос 1 л','Тайга Трейд','Нержавеющая сталь, крышка-чашка','Крышка заменит чашку во время зимних прогулок.',840,360,1750,8,3],
-['Лопата для снега','Снег Снаб','Ковш 50 см, алюминиевый черенок','Широкий ковш подходит для уборки дорожек и площадок у дома.',1100,560,1500,5,3],
-['Ледянка','Ледовый двор','Диаметр 60 см, две ручки','За боковые ручки удобно держаться в зимних перчатках.',420,210,990,0,3]]
-let rows,i,step
-function resetDemo(){rows=source.map(([name,firm,spec,desc,cost,fees,price,stock,stage])=>({name,firm,spec,desc,cost,fees,price,stock,stage,live:false,sales:0,total:0,gain:0}));i=step=0;draw()}
-const margin=r=>r.price-r.cost-r.fees
-function status(r){return r.stage<3?['Нет согласования','warn']:!r.stock?['Нет на складе','bad']:margin(r)<=0?['Цена невыгодна','bad']:r.live?['На витрине','']:['Можно публиковать','']}
-const tag=r=>'<span class="tag '+status(r)[1]+'">'+status(r)[0]+'</span>'
+function tell(t){events.unshift(t);$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3600)}
+function closeBox(){$('modal').close()}
+function box(title,body){let d=$('modal');d.innerHTML=`<div class="row"><h2>${title}</h2><button aria-label="Закрыть" onclick="closeBox()">✕</button></div>`+body;if(!d.open)d.showModal();d.scrollTop=0}
+function go(t,f=0){closeBox();tab=t;filter=f;query='';render();scrollTo(0,0)}
+function stat(label,value,sub){return `<div class="stat"><div class="sub">${label}</div><b>${value}</b><small>${sub}</small></div>`}
+function title(t,s){return `<div class="title"><h1>${t}</h1><div class="sub">${s}</div></div>`}
+function forecast(list,days=30){
+ let sales=0,revenue=0,gain=0
+ const total=sum(rows,r=>r.demand)
+ for(const r of list){
+ const n=Math.min(r.stock,Math.round(visits*rate/100*r.demand/total*days/30))
+ sales+=n;revenue+=n*r.price;gain+=n*margin(r)}
+ return {sales,revenue,gain}
+}
+function headline(){
+ const f=forecast(ready()),l=forecast(pick(1)),n=pick(0).length
+ return `<section class="hero">${$('mountains').innerHTML}<article><div class="kicker">НОЯБРЬ &nbsp; / &nbsp; ДЕМО НА 30 ДНЕЙ</div><h1>${n?`К запуску ${n} ${word(n)}`:pick(2).length?'Проверим договор':'Зимняя витрина'}</h1>
+ <p>${n?`После запуска прогноз выручки зимнего раздела вырастет на <b>${money(f.revenue-l.revenue)}</b> за 30 дней. Товары с рисками останутся на проверке.`:pick(2).length?`В письме обещана отгрузка под заказ. В договоре есть обязательный выкуп на 300 000 ₽ в месяц.`:`Опубликовано ${pick(1).length} из ${rows.length}. Проверьте путь покупателя и оформите пробный заказ.`}</p>
+ <button class="mint" onclick="${n?'launch()':pick(2).length?'contract()':'go(3)'}">${n?'Запустить партию':pick(2).length?'Сравнить условия':'Открыть витрину'}</button><button class="link" onclick="go(4)">Мой план на месяц</button></article></section>
+ <div class="cards">${stat('Прогноз на 30 дней',money(f.revenue),`Заказов по модели · ${f.sales}`)}${stat('После переменных затрат',money(f.gain),'До постоянных расходов')}${stat('На витрине',pick(1).length+' из '+rows.length,`${n} готово к публикации`)}${stat('Требуют решения',rows.length-ready().length,`У ${pick(2).length} нет разрешения`)}</div>`}
+function word(n){return n%10===1&&n!==11?'товар':n%10>=2&&n%10<5&&(n<10||n>20)?'товара':'товаров'}
+function model(){
+ let l=forecast(pick(1)),f=forecast(ready()),base=2000000
+ const pts=Array.from({length:31},(_,d)=>forecast(ready(),d).revenue)
+ let max=Math.max(100000,Math.ceil(f.revenue/100000)*100000),path=pts.map((p,i)=>`${58+16*i},${148-p/max*130}`).join(' ')
+ return `<div class="row"><h2>Прогноз выручки</h2><span class="badge">+${(f.revenue/base*100).toFixed(1).replace('.',',')}% к базе</span></div>
+ <div class="sub">Магазин за месяц · ${money(base)} + зимний раздел</div>
+ <div style="font-size:29px;font-weight:bold;margin-top:10px">${money(base+f.revenue)}</div>
+ <svg class="chart" viewBox="0 0 558 176" role="img" aria-label="Накопленная выручка зимнего раздела за 30 дней"><defs><linearGradient id="gr" x2="0" y2="1"><stop stop-color="#77d6b7" stop-opacity=".65"/><stop offset="1" stop-color="#77d6b7" stop-opacity=".05"/></linearGradient></defs>
+ ${[0,.5,1].map(v=>`<path d="M58 ${148-v*130}H538" stroke="#dbe6e7" stroke-dasharray="4 4"/><text x="1" y="${152-v*130}" fill="#536c78" font-size="12">${fmt(max*v/1000)} т.</text>`).join('')}
+ <polygon points="58,148 ${path} 538,148" fill="url(#gr)"/><polyline points="${path}" stroke="#00836b" stroke-width="3" fill="none"/><circle cx="538" cy="${148-f.revenue/max*130}" r="5" fill="#00836b"/>
+ ${[1,7,14,21,30].map(i=>`<text x="${48+16*i}" y="170" fill="#536c78" font-size="13">${i} д.</text>`).join('')}</svg>
+ <div class="graphline"><span>Сейчас на витрине<b>${money(l.revenue)}</b></span><span>После запуска готовых<b class="green">${money(f.revenue)}</b></span></div>`
+}
+function controls(){return `<div class="grid"><label>Визиты за месяц · <b id="vis">${fmt(visits)}</b><input type="range" min="1000" max="40000" step="500" value="${visits}" oninput="scenario(this.value,rate)"></label><label>Конверсия · <b id="conv">${rate}%</b><input type="range" min=".5" max="5" step=".1" value="${rate}" oninput="scenario(visits,this.value)"></label></div><details><summary>Как я считаю прогноз</summary><p class="sub">Это сценарий, а не фактические продажи. Визиты зимнего раздела распределены пропорционально условному спросу по всем 24 товарам. Заказы по каждой позиции округляются до целого и ограничены остатком. Учитываю только товары без блокировок. На графике показан накопительный итог нового раздела при равномерном трафике. Базовая выручка 2 млн ₽ принята постоянной. Пробные заказы уменьшают доступный остаток и учитываются отдельно.</p></details>`}
+function scenario(v,c){visits=+v;rate=+c;$('vis').textContent=fmt(visits);$('conv').textContent=rate+'%';$('model').innerHTML=model();$('headline').innerHTML=headline()}
 function overview(){
-const sum=k=>rows.reduce((a,r)=>a+r[k],0)
-el('stats').innerHTML=[['На витрине',rows.filter(r=>r.live).length+' из '+rows.length],['Пробные заказы',sum('sales')],['Выручка',rub(sum('total'))],['После расходов',rub(sum('gain'))]].map(([k,v])=>'<div class="stat"><small>'+k+'</small><b>'+v+'</b></div>').join('')
-el('list').innerHTML=rows.map((r,j)=>'<button class="item '+(i===j?'active':'')+'" onclick="choose('+j+')">'+r.name+'<small>'+r.firm+' · '+rub(r.price)+'</small>'+tag(r)+'</button>').join('')}
-function choose(j){i=j;let r=rows[i];step=r.stage<3?0:r.live?2:1;draw();if(innerWidth<761)el('detail').scrollIntoView()}
-function action(s,fn,off=false){return '<button class="primary" '+(off?'disabled':'')+' onclick="'+fn+'">'+s+'</button>'}
-function draw(){
-overview();let r=rows[i],t=r.stage
-let body=''
-if(step===0){
-body='<h3>Проверка условий поставки</h3><div class="box"><b>Письмо поставщика</b><br>Отгружаем под заказ без минимальной закупки.</div>'
-if(t<2)body+='<blockquote><b>Проект договора · п. 4.2</b><br>Покупатель обязуется ежемесячно выкупать продукцию на сумму не менее 300 000 ₽.</blockquote><p><b>Обнаружено расхождение.</b> Придётся закупать товар даже при отсутствии заказов. Разрешение на публикацию не указано.</p>'
-if(t===0)body+='<details><summary>Проверить другую сумму выкупа</summary><p>В письме согласована работа без минимального выкупа. Введите сумму из другого проекта договора.</p><label>Минимальный выкуп в месяц, ₽<input id="minimum" type="number" value="300000" min="0" max="999999999" oninput="checkMinimum()"></label><div id="comparison" aria-live="polite" class="box">За три месяца обязательный выкуп составит 900 000 ₽.</div></details>'
-if(t===0)body+=action('Подготовить ответ поставщику','advance(0)')
-if(t===1)body+='<div class="box"><b>Черновик письма</b><br>Добрый день! Просим исключить из п. 4.2 обязательный выкуп и закрепить отгрузку под заказ. Подтвердите также разрешение на продажу товара и размещение описания и фото в нашем магазине.</div>'+action('Смоделировать ответ поставщика','advance(1)')
-if(t>=2)body+='<div class="box"><b>Согласованная редакция · п. 4.2</b><br>Минимальный объём закупки отсутствует. Поставщик разрешает продажу товара «'+r.name+'» и использование фото и описания на сайте магазина. Для рекламы требуется отдельное согласие.</div>'+(t===2?action('Подтвердить согласие в демо','advance(2)'):'<p>Согласие подтверждено для сайта.</p>'+action('Проверить расчёт','go(1)'))
+ const n=pick(2).length
+ return `<div id="headline">${headline()}</div><div class="split"><section class="panel"><div id="model">${model()}</div>${controls()}</section>
+ <section class="panel"><div class="row"><h2>Что мешает запуску</h2><button class="link" onclick="go(1)">Все товары</button></div>
+ <div class="flow"><span style="flex:${pick(1).length}"></span><span style="flex:${pick(0).length}"></span><span style="flex:${rows.length-ready().length}"></span></div>
+ ${n?`<div class="note amber"><div class="row"><b>Выкуп на 300 000 ₽ в месяц</b><b>${n} поз.</b></div><p style="margin:8px 0">«Полюс Опт» добавил обязательство в п. 4.2. Сравните договор с письмом до подписания.</p><button onclick="contract()">Разобрать договор</button></div>`:`<div class="note soft">Условия размещения всех товаров подтверждены в демо.</div>`}
+ ${[3,4].map(k=>`<div class="row rule"><div><b>${k===3?'Цена ниже затрат':'Нет на складе'} · ${pick(k).length}</b><small>${k===3?'Проверить цену и расходы':'Проверить поставку'}</small></div><button onclick="go(1,${k+1})">Открыть</button></div>`).join('')}
+ <button class="link sec" onclick="journal()">Журнал действий · ${events.length}</button></section></div>`+catalog(true)}
+function journal(){box('Журнал действий',events.map((e,i)=>`<div class="rule"><small>Событие ${events.length-i}</small>${esc(e)}</div>`).join(''))}
+function launch(){
+ const batch=pick(0);if(!batch.length)return
+ const l=forecast(pick(1)),f=forecast(ready())
+ batch.forEach(r=>r.live=true);tell('Опубликовано на демовитрине · '+batch.length);render()
+ box('Партия опубликована',`<div class="note soft">На витрину добавлено ${batch.length} поз. Проверены разрешения, экономика и остатки. Заблокировано ${rows.length-ready().length} поз.</div>
+ <div class="grid">${stat('Прирост прогноза',money(f.revenue-l.revenue),'Выручка за 30 дней')}${stat('После переменных затрат',money(f.gain-l.gain),'Прирост за 30 дней')}</div>
+ <p>Карточки доступны для пробного заказа. Реальные продажи не создаются.</p><div class="row">${pick(2).length?'<button onclick="contract()">Разобрать договор</button>':''}<button class="primary" onclick="go(3)">Посмотреть витрину</button></div>`)
 }
-if(step===1)body='<h3>Расчёт на один заказ</h3><p class="muted">Измените цену или расходы, чтобы проверить, когда продажа станет невыгодной.</p><div class="fields">'+[['Закупка, ₽','cost'],['Расходы, ₽','fees'],['Цена, ₽','price'],['Остаток, шт.','stock']].map(([l,k])=>'<label>'+l+'<input type="number" min="0" max="9999999" id="'+k+'" value="'+r[k]+'" oninput="calculate()"></label>').join('')+'</div><div id="calc" aria-live="polite"></div>'
-if(step===2)body='<h3>'+(r.live?'Витрина магазина':'Предпросмотр карточки')+'</h3><div class="box"><h2>'+r.name+' — '+r.spec.toLowerCase()+'</h2><p>'+r.desc+'</p><div class="row"><span class="price">'+rub(r.price)+'</span>Остаток · '+r.stock+' шт.</div></div><p>Заказов по товару — '+r.sales+' · Выручка '+rub(r.total)+'</p>'+(r.live?action('Оформить пробный заказ','order()'):r.stage<3?action('Проверить договор','go(0)'):!r.stock||margin(r)<=0?action('Исправить данные','go(1)'):action('Опубликовать на демовитрине','publish()'))
-el('detail').innerHTML='<div class="row"><h2>'+r.name+'</h2><span id="state">'+tag(r)+'</span></div><small>'+r.firm+' · Артикул ZM-00'+(i+1)+'</small><nav>'+['Договор','Экономика','Карточка'].map((v,j)=>'<button class="'+(step===j?'active':'')+'" onclick="go('+j+')">'+v+'</button>').join('')+'</nav>'+body
-if(step===1)calculate()}
-function checkMinimum(){
-const n=el('minimum').valueAsNumber
-el('comparison').textContent=(!Number.isInteger(n)||n<0||n>999999999)?'Введите целое число от 0 до 999 999 999.':n?'Расхождение с письмом. За три месяца потребуется выкупить товар на '+rub(n*3)+'.':'Сумма соответствует письму. Для публикации всё ещё нужно письменное разрешение.'
+
+
+function catalog(top=false){
+ return `<section class="panel"><div class="row"><h2>${top?'Товары с высоким спросом':'Проверка прайса'}</h2>${top?'<button class="link" onclick="go(1)">Весь ассортимент</button>':`<button onclick="importBox()">Обновить из CSV</button>${pick(0).length?'<button class="primary" onclick="launch()">Запустить партию · '+pick(0).length+'</button>':''}`}</div>
+ ${top?'':`<div class="tabs">${['Все',...labels].map((s,j)=>`<button class="${filter===j?'on':''}" onclick="go(1,${j})">${s} · ${j?pick(j-1).length:rows.length}</button>`).join('')}</div><input type="search" placeholder="Найти товар, категорию или поставщика" aria-label="Поиск по каталогу" value="${esc(query)}" oninput="query=this.value;$('table').innerHTML=table(false)">`}
+ <div id="table">${table(top)}</div></section>`
 }
-function calculate(){let r=rows[i],a=['cost','fees','price','stock'].map(k=>el(k).valueAsNumber)
-if(a.some(v=>!Number.isInteger(v)||v<0||v>9999999)){el('calc').innerHTML='Введите целые значения от 0 до 9 999 999. Изменения не сохранены.';return}
-if(a.some((v,j)=>v!==[r.cost,r.fees,r.price,r.stock][j]))r.live=false
-;[r.cost,r.fees,r.price,r.stock]=a
-overview();el('state').innerHTML=tag(r)
-el('calc').innerHTML='<div class="box">'+rub(r.price)+' − '+rub(r.cost)+' − '+rub(r.fees)+' = <b>'+rub(margin(r))+'</b><br>Минимум для положительного результата — '+rub(r.cost+r.fees+1)+'</div><p class="muted">Включены логистика, комиссии, реклама, налоги и резерв на возвраты. Постоянные расходы не учтены. Изменение данных снимает товар с витрины до повторной проверки.</p>'+action('Посмотреть карточку','go(2)')}
-function go(n){step=n;draw()}
-function advance(n){if(rows[i].stage===n)rows[i].stage++;go(n===2?1:0)}
-function publish(){let r=rows[i];r.live=r.stage===3&&margin(r)>0&&r.stock>0;draw()}
-function order(){let r=rows[i];if(!r.live||r.stock<=0)return;r.sales++;r.total+=r.price;r.gain+=margin(r);if(--r.stock===0)r.live=false;draw()}
-function downloadReport(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffТовар;Поставщик;Статус;Закупка;Расходы;Цена;Остаток;Заказы;Выручка;После расходов\r\n'+rows.map(r=>[r.name,r.firm,status(r)[0],r.cost,r.fees,r.price,r.stock,r.sales,r.total,r.gain].join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='winter-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-resetDemo()
-</script></html>
+function sku(r){return 'ZM-'+String(r.id+1).padStart(3,'0')}
+function table(top){
+ const list=top?rows.slice().sort((a,b)=>b.demand-a.demand).slice(0,5):rows.filter(r=>(!filter||status(r)===filter-1)&&[r.name,r.cat,firms[r.f],sku(r)].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+ return `<div class="table sec"><table><thead><tr><th>Товар</th><th class="desk">Поставщик</th><th class="desk">Остаток</th><th class="desk">Цена</th><th>С заказа</th><th>Статус</th></tr></thead><tbody>${list.map(r=>`<tr><td><button class="link" onclick="product(${r.id})">${r.name}</button><small>${sku(r)} · ${r.cat}</small></td><td class="desk">${firms[r.f]}</td><td class="desk">${r.stock} шт.</td><td class="desk">${money(r.price)}</td><td class="${margin(r)>0?'green':'red'}">${money(margin(r))}</td><td><button style="border:0;padding:0" onclick="product(${r.id})">${badge(status(r))}</button></td></tr>`).join('')}</tbody></table></div>${list.length?'':'<p class="note soft">Совпадений нет. Попробуйте другой фильтр.</p>'}`
+}
+function suppliers(){
+ return title('Поставщики','Условия по каждой компании · разрешение требуется до публикации')+`<section class="panel">${firms.map((f,i)=>{
+ let list=rows.filter(r=>r.f===i)
+ return `<div class="row rule"><div><h3>${f}</h3><small>${list.length} поз. · Отгрузка ${i===4?'за 2 дня':'за 1 день'}</small></div><span class="badge ${i===0&&phase<3?'amber':''}">${i===0?['Расхождение','Запрос подготовлен','Проверка редакции','Согласовано','Отклонено'][phase]:'Согласовано'}</span><button onclick="supplier(${i})">Условия</button></div>`}).join('')}</section><div class="sec"><button onclick="journal()">Журнал действий</button></div>`}
+function supplier(i){
+ if(i===0)return contract()
+ box(firms[i],`<div class="note soft">Демо-соглашение № ${10+i} от 1 ноября. Подтверждены отгрузка под заказ без минимального выкупа, продажа и размещение фото и описаний на сайте. Использование в рекламе требует отдельного разрешения.</div><h3>Товары по соглашению</h3>${rows.filter(r=>r.f===i).map(r=>`<div class="row rule"><button class="link" onclick="product(${r.id})">${r.name}</button>${badge(status(r))}</div>`).join('')}`)
+}
+function contract(){
+ const a=rows.filter(r=>r.f===0),f=forecast(a.filter(r=>margin(r)>0)),alt=forecast(a.map(r=>({...r,cost:r.cost+150})).filter(r=>margin(r)>0))
+ const compare=`<div class="note soft"><b>Письмо · 2 ноября</b><br>«Отгружаем под заказ без обязательной закупки».</div><div class="note amber"><b>Проект договора · п. 4.2</b><br>«Покупатель обязан ежемесячно выкупать товар на сумму не менее 300 000 рублей».</div>`
+ box('Полюс Опт · условия',phase>2?`<div class="note soft">${phase===4?'Предложение отклонено. Все четыре товара переданы «Альпике» с подтверждённым разрешением на размещение.':'Редакция № 2 согласована. Выкупа нет. Разрешены продажа и размещение фото и описаний всех четырёх позиций на сайте. Для рекламы нужно отдельное согласие.'}</div><button onclick="go(1,1)">К готовым товарам</button>`:
+ phase===2?`<div class="note soft"><b>Ответ поставщика в демо · редакция № 2</b><br>Исключаем минимальный выкуп. Отгрузка под заказ. Разрешаем размещение и продажу всех четырёх товаров на вашем сайте, использование фотографий и описаний в карточках. Реклама согласуется отдельно.</div><p>Проверку документа и полномочий подписанта в рабочей системе выполняет ответственный сотрудник.</p><button class="primary" onclick="resolveDeal(false)">Подтвердить условия в демо</button>`:
+ phase===1?`<p class="sec">Черновик письма</p><textarea rows="7" readonly>Добрый день! В п. 4.2 указан выкуп на 300 000 ₽ в месяц. В переписке мы договорились работать под заказ. Просим убрать обязательный выкуп и письменно подтвердить право продавать товары на нашем сайте, размещать фотографии и описания всех четырёх позиций. Отдельно уточните условия использования материалов в рекламе.</textarea><div class="row sec"><button onclick="phase=0;contract();render()">К сравнению</button><button class="primary" onclick="phase=2;tell('Получена исправленная редакция в демо');render();contract()">Смоделировать ответ</button></div>`:
+ compare+`<details><summary>Рассчитать выкуп за три месяца</summary><label>Сумма в месяц, ₽<input type="number" min="0" max="999999999" value="300000" oninput="$('minResult').textContent=this.value&&this.validity.valid?money(3*this.value):'Проверьте сумму'"></label><b id="minResult">900 000 ₽</b></details>
+ <p class="sec">Минимальный выкуп за три месяца — 900 000 ₽. Это обязательство по закупке, а не сумма убытка. Разрешение на фото пока не получено.</p>
+ <h3>Сравните два варианта</h3><small>Прогноз за 30 дней после переменных затрат по этим четырём товарам</small><div class="grid"><div class="note soft"><b>Пересогласовать</b><h2 class="green">${money(f.gain)}</h2><p>Сохранить цены. Дождаться письменного согласия.</p><button class="primary" onclick="phase=1;tell('Подготовлен запрос поправок');render();contract()">Подготовить письмо</button></div><div class="note soft"><b>Перейти к «Альпике»</b><h2>${money(alt.gain)}</h2><p>На 150 ₽ дороже за штуку. Согласие уже есть.</p><button onclick="resolveDeal(true)">Сменить поставщика</button></div></div>`)
+}
+function resolveDeal(alt){
+ if(phase>2||(!alt&&phase!==2))return
+ phase=alt?4:3;rows.filter(r=>r.f===0).forEach(r=>{r.ok=true;if(alt){r.f=4;r.cost+=150}})
+ tell(alt?'Выбрана «Альпика». Закупочные цены обновлены.':'Получено согласие «Полюс Опт» в демо.');render();contract()
+}
+function product(id){
+ let r=rows[id]
+ box(r.name,`<div class="row sec"><small>${sku(r)} · ${firms[r.f]}</small>${badge(status(r))}</div>
+ <p class="sec">${r.spec}</p><button class="link" onclick="supplier(${r.f})">${r.ok?'Разрешение на размещение':'Разобрать договор'}</button>
+ <div class="grid">${[['cost','Закупка, ₽'],['fees','Другие затраты, ₽'],['price','Розничная цена, ₽'],['stock','Остаток, шт.']].map(([k,t])=>`<label>${t}<input id="${k}" type="number" min="0" max="999999" value="${r[k]}" oninput="quote(${id})"></label>`).join('')}</div>
+ <div id="quote"></div><small>Другие затраты включают доставку, упаковку, комиссии, привлечение, налоги и резерв на возвраты. Изменения снимают товар с витрины до повторной публикации.</small>
+ <div class="row sec"><button onclick="card(${id})">Предпросмотр и SEO</button><button id="save" class="primary" onclick="save(${id})">Сохранить</button></div>`)
+ quote(id)
+}
+function values(){return Object.fromEntries(['cost','fees','price','stock'].map(k=>[k,$(k).valueAsNumber]))}
+function quote(id){
+ let v=values(),r={...rows[id],...v}
+ let valid=Object.values(v).every(n=>Number.isInteger(n)&&n>=0&&n<=999999)
+ $('save').disabled=!valid
+ $('quote').innerHTML=valid?`<div class="note ${margin(r)>0?'soft':'pink'}">${money(r.price)} − ${money(r.cost)} − ${money(r.fees)} = <b>${money(margin(r))} с заказа</b><br>Минимальная цена для положительного результата — ${money(r.cost+r.fees+1)}.</div>`:'<p>Введите целые числа от 0 до 999 999.</p>'
+ return valid
+}
+function save(id){
+ if(!quote(id))return
+ const r=rows[id],v=values();if(Object.keys(v).some(k=>r[k]!==v[k]))Object.assign(r,v,{live:false})
+ tell(r.name+' · '+labels[status(r)]);render();card(id)
+}
+const benefits=[
+'Выдвиньте ручку, чтобы убрать снег с середины крыши. Скребок пригодится для наледи на стекле.',
+'Перед выбором сверьте напряжение и пусковой ток с требованиями автомобиля.',
+'Складную лопату удобно хранить в багажнике на случай снежных заносов.',
+'Чехол закрывает стекло на стоянке. Перед заказом сравните размеры с лобовым стеклом.',
+'Крышка заменит чашку в дороге. Объём равен четырём порциям по 250 мл.',
+'Напиток можно пить через клапан, не снимая крышку целиком.',
+'Разложите пары по карманам курток перед зимними прогулками.',
+'Через широкую горловину удобно положить обед и есть ложкой прямо из термоса.',
+'За один проход ковш захватывает полосу шириной полметра.',
+'Колёса позволяют перемещать собранный снег по дорожке.',
+'Фасовка для обработки дорожек. Норму расхода проверьте на упаковке.',
+'Длина штанги регулируется. Учитывайте высоту карниза при выборе.',
+'Две ручки расположены по бокам. При выборе учитывайте посадку и размер сиденья.',
+'При выборе сверьте диаметр с рекомендациями производителя по посадке.',
+'У модели есть опора для спины. Для хранения учитывайте габариты со спинкой.',
+'Перед покупкой проверьте совместимость ремешков с зимней обувью.',
+'В комплекте две вставки для сушки одной пары обуви.',
+'Термостат служит для поддержания выбранной температуры.',
+'Размер 150 × 200 см подойдёт, чтобы укрыться на диване.',
+'Измерьте длину всех стыков окна. В одной упаковке 10 метров уплотнителя.',
+'Компактный скребок для удаления наледи со стёкол автомобиля.',
+'Мягкая щетина предназначена для удаления свежего снега с автомобиля.',
+'Резиновый коврик под зимнюю обувь. Проверьте, что перед дверью есть 90 см свободного места по ширине.',
+'Небольшая пластиковая лопата для игр со снегом.'
+]
+function card(id){
+ const r=rows[id],s=status(r)
+ box(r.live?'Витрина магазина':'Предпросмотр',`<div class="note soft"><small>Зима / ${r.cat} / ${sku(r)}</small><h2 class="sec">${r.name}</h2><p>${benefits[id]}</p><p><b>Характеристики</b><br>${r.spec}</p><div class="row"><b style="font-size:25px">${money(r.price)}</b>${r.stock} шт.</div></div>
+ <p class="sub">Фото поставщика в учебной базе отсутствуют. В рабочем каталоге перед публикацией проверю изображение и права на него.</p><details><summary>Как товар выглядит в поиске</summary><div class="note soft"><small>Зимние товары › ${r.cat}</small><h3 style="color:#1f559d">${r.name} — ${r.spec} | Север</h3>${r.name} по цене ${money(r.price)}. ${r.spec}. ${r.stock?'Есть в наличии. Отгрузка за '+(r.f===4?2:1)+' дн.':'Ожидаем поступление.'}</div></details><div class="row rule">${badge(s)}<button class="link" onclick="product(${id})">Проверить экономику</button></div>
+ <button class="primary sec" onclick="${s===0?`publish(${id})`:s===1?`order(${id})`:s===2?'contract()':`product(${id})`}">${['Опубликовать в демо','Оформить пробный заказ','Проверить договор','Изменить цену','Обновить остаток'][s]}</button>`)
+}
+function publish(id){let r=rows[id];if(status(r)!==0)return;r.live=true;tell('Опубликовано · '+r.name);render();card(id)}
+function order(id){
+ let r=rows[id];if(status(r)!==1)return
+ orders.unshift({...r});if(!--r.stock)r.live=false;tell('Заказ № '+orders.length+' · '+r.name);render()
+ box('Пробный заказ № '+orders.length,`<div class="note soft"><h3>${r.name}</h3>Поставщик · ${firms[r.f]}<br>Выручка · ${money(r.price)}<br>После переменных затрат · ${money(margin(r))}<br>Остаток · ${r.stock} шт.</div><p>${r.stock?'Одна единица списана с демосклада.':'Последний товар продан. Карточка автоматически снята с витрины.'}</p><button class="primary" onclick="go(3)">Витрина и заказы</button>`)
+}
+function shop(){
+ return title('Витрина и заказы','Только пробные продажи. Все суммы рассчитаны по ценам на момент заказа.')+`<div class="cards">${stat('На витрине',pick(1).length,'товаров')}${stat('Заказы',orders.length,'по 1 штуке')}${stat('Выручка',money(sum(orders,r=>r.price)),'за сеанс')}${stat('После затрат',money(sum(orders,margin)),'без постоянных')}</div>`+
+ (orders.length?`<details class="panel"><summary>История заказов</summary>${orders.map((r,i)=>`<div class="row rule">№ ${orders.length-i} · ${r.name}<b>${money(r.price)}</b></div>`).join('')}</details>`:'')+
+ (pick(1).length?`<div class="grid">${pick(1).map(r=>`<div class="panel"><small>${r.cat} · ${sku(r)}</small><h2>${r.name}</h2><p>${r.spec}</p><div class="row"><b>${money(r.price)}</b>${r.stock} шт.<button onclick="card(${r.id})">Открыть карточку</button></div></div>`).join('')}</div>`:'<div class="panel"><p>Витрина пока пуста. Запустите готовые товары из прайса.</p><button onclick="go(1)">Открыть ассортимент</button></div>')
+}
+
+
+const header='Артикул;Закупка;Расходы;Цена;Остаток'
+function file(name,body,html=false){
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([html?body:'\ufeff'+body],{type:html?'text/html;charset=utf-8':'text/csv;charset=utf-8'}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function templateCSV(){file('price.csv',[header,...rows.map(r=>[sku(r),r.cost,r.fees,r.price,r.stock].join(';'))].join('\r\n'))}
+function report(){file('winter-report.csv',['Артикул;Товар;Компания;Статус;Закупка;Расходы;Цена;Остаток;С заказа;Заказы демо;Выручка демо;После затрат демо',...rows.map(r=>{const a=orders.filter(o=>o.id===r.id);return [sku(r),r.name,firms[r.f],labels[status(r)],r.cost,r.fees,r.price,r.stock,margin(r),a.length,sum(a,o=>o.price),sum(a,margin)].join(';')})].join('\r\n'))}
+function exportsBox(){box('Скачать',`<div class="rule"><h3>Отчёт по ассортименту</h3><p>Статусы, экономика и пробные продажи по товарам.</p><button onclick="report()">Скачать отчёт CSV</button></div><div class="rule"><h3>Прайс для проверки</h3><button onclick="templateCSV()">Скачать шаблон CSV</button></div><div class="rule"><h3>Автономная версия</h3><p>Весь пример в одном файле с исходными данными. Открывается в браузере без интернета.</p><button onclick="file('winter-demo.html',original,true)">Скачать HTML</button></div>`)}
+function importBox(){
+ box('Обновление прайса',`<p class="sec">Измените цены или остатки в шаблоне. Поддерживаются существующие артикулы, целые значения, разделитель «;» и кодировка UTF-8.</p><button onclick="templateCSV()">Скачать шаблон</button><label class="sec">Загрузить CSV до 50 КБ<input type="file" accept=".csv" onchange="readCSV(this)"></label><p class="sec">Или попробуйте пример. Закупка термоса дорожает до 1 600 ₽, ледянки снова есть на складе.</p><textarea id="csv" rows="4" aria-label="Строки прайса" oninput="$('preview').innerHTML=''">${header}
+ZM-005;1600;360;1750;30
+ZM-013;420;210;990;15</textarea><div id="preview"></div><button class="sec" onclick="parseCSV(false)">Проверить изменения</button>`)
+}
+async function readCSV(input){let f=input.files[0];if(!f)return;try{if(f.size>50000)throw Error();const s=await f.text();if(!input.isConnected)return;$('csv').value=s;parseCSV(false)}catch{$('preview').textContent='Проверьте формат и размер файла.'}}
+function parseCSV(apply){
+ let lines=$('csv').value.trim().split(/\r?\n/),changes=new Map(),errors=[]
+ if(lines.shift()!==header||!lines.length||lines.length>rows.length)errors.push('Нужен заголовок шаблона и от 1 до 24 строк.')
+ else lines.forEach((line,i)=>{
+ let [key,...nums]=line.split(';').map(v=>v.trim()),r=rows.find(x=>sku(x)===key)
+ if(!r||nums.length!==4||nums.some(x=>!/^\d{1,6}$/.test(x))||changes.has(key))return errors.push('Строка '+(i+2)+' — проверьте артикул, повторы и числа.')
+ const [cost,fees,price,stock]=nums.map(Number)
+ changes.set(key,{...r,cost,fees,price,stock,live:false})
+ })
+ if(errors.length){$('preview').innerHTML=`<div class="note pink">${errors.join('<br>')}</div>`;return}
+ let list=[...changes.values()].filter(r=>['cost','fees','price','stock'].some(k=>rows[r.id][k]!==r[k]))
+ if(!list.length){$('preview').textContent='Нет изменений.';return}
+ if(apply){list.forEach(r=>rows[r.id]=r);tell('Обновлено из CSV · '+list.length);go(1);return}
+ $('preview').innerHTML=list.map(r=>`<div class="rule">${r.name} · ${money(margin(r))} с заказа ${badge(status(r))}</div>`).join('')+`<p class="sub sec">Изменённые карточки снимаются с витрины до повторного запуска.</p><button class="primary" onclick="parseCSV(true)">Применить · ${list.length}</button>`
+}
+function plan(){
+ return title('Как я запущу зимний раздел','План Олега на ноябрь · ориентиры уточню после проверки спроса, бюджета и поставщиков.')+`<div class="split"><section class="panel"><h2>Мои решения по неделям</h2>${[
+ ['1–2 ноября','Проверяю спрос','Сопоставлю запросы без результатов на сайте, данные Метрики и Вордстата, продажи прошлой зимой. Сначала запрошу зимние прайсы у действующих поставщиков.'],
+ ['2–7 ноября','Открываю первые 20–30 позиций','Согласую права на размещение. Сверю документы и фото, проведу контрольный заказ с телефона до подтверждения отгрузки.'],
+ ['8–14 ноября','Расширяю каталог до 150–300 товаров','Проверю поисковые заголовки, фильтры, индексацию и передам готовые категории в Директ. Сверю обещанные и реальные сроки.'],
+ ['15–21 ноября','Проверяю, где теряем заказы','Если товар смотрят, но не покупают, проверю цену и доставку. При срывах отгрузки подключу резервного поставщика.'],
+ ['22–30 ноября','Считаю результат','Целевой объём — 500–1 000 карточек и 5–10 партнёров. Отдельно покажу выполненные заказы, отмены и доход после всех расходов, включая автоматизацию.']
+ ].map(([a,b,c])=>`<div class="days"><b>${a}</b><h3>${b}</h3>${c}</div>`).join('')}</section>
+ <section class="panel"><h2>Как свяжу ИИ-агентов</h2><p class="sub">Проект рабочей системы. Демо моделирует этот процесс скриптами.</p>
+ ${[['Аналитик спроса','Собирает запросы по регионам и передаёт список товаров закупщику.'],['Поиск и переговоры','Находит партнёров, готовит персональные письма. Отправку подтверждаю я.'],['Проверка договора','Агент сверяет переписку с пунктами договора. Ответственный сотрудник проверяет документы и подтверждает права.'],['Каталог и SEO','Агенты нормализуют прайсы, готовят описания из подтверждённых характеристик и ищут дубли.'],['Публикация и контроль','n8n передаёт результат между этапами. Скрипты блокируют публикацию без согласия, при убытке или устаревших остатках. История сохраняется в базе.']].map(([a,b])=>`<div class="rule"><h3>${a}</h3>${b}</div>`).join('')}<button class="primary sec" onclick="go(0)">Проверить в демо</button></section></div>`
+}
+function resetAsk(){box('Начать заново?',`<p class="sec">Все изменения и пробные заказы будут сброшены.</p><button onclick="closeBox();reset();scrollTo(0,0)">Восстановить исходный прайс</button>`)}
+function render(){
+ $('nav').innerHTML=names.map((v,i)=>`<button class="${i===tab?'on':''}" onclick="go(${i})">${v}</button>`).join('')
+ $('main').innerHTML=[overview,()=>title('Ассортимент','Откройте товар, чтобы проверить условия, цену и карточку.')+catalog(),suppliers,shop,plan][tab]()
+}
+$('mountains').content.querySelector('#grove').innerHTML=Array.from({length:22},(_,i)=>`<use href="#pine" transform="translate(${238+i*23} ${184-i*2.6-(i%4)*7}) scale(${0.42+(i%4)*.075})"/>`).join('')
+reset()
+
+</script></body></html>
