@@ -1,0 +1,35 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Куда пропал звон маяка? · Олег Ольховский</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ec;color:#172d39;font:17px/1.5 system-ui;margin:auto;max-width:890px;padding:4vw}header,small{font: bold 13px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#25655e}h1,h2{font:normal clamp(29px,5vw,45px)/1.12 Georgia;margin:.5em 0}article{background:#142c43;color:#fff8de;padding:5%;border-radius:22px;margin:30px 0}article small{color:#fdd281}button,input{font:inherit;border-radius:12px;border:1px solid #acc2ca;padding:9px 14px;margin:5px 0;max-width:100%}input{width:9em;background:#203e56;color:white}button{cursor:pointer;background:#ffd781;color:#142c43;font-weight:600}button:hover,button[aria-pressed=true]{background:#a5e7d1}#end{color:#b6f4dc}details{border-top:1px solid #b9c9c4;padding:18px 0}summary{cursor:pointer;font-weight:bold}a{color:#09625d}footer{font-size:14px;margin-top:24px}p{max-width:68ch}
+body{overflow-wrap:anywhere}button{max-width:100%}button:focus-visible,input:focus-visible{outline:3px solid #49dcbe}#end{font-size:1.12em}details p{max-width:65ch}@media(max-width:550px){body{padding:22px 16px;font-size:16px}button{width:100%}header,small{font-size:11px}h1{font-size:32px}article{padding:22px 16px}label{display:block}}</style>
+<header>Олег Ольховский · AI Product Engineer</header><h1>Как ребёнок меняет историю</h1>
+<p>Придумайте имя лисёнку и помогите ему провести корабль к берегу. Это интерактивный эскиз с двумя заранее написанными развязками. Имя остаётся в браузере.</p>
+<article><small>Пробная история · 5–7 лет</small><h2>Куда пропал звон маяка?</h2>
+<label>Имя лисёнка <input id="hero" maxlength="18" value="Рыжик"></label>
+<p>Обычно в тумане корабли находили дорогу домой по звону маяка. Но сегодня колокол молчал. Лисёнок <b id="name">Рыжик</b> поднялся на башню и заглянул внутрь. В колоколе спал крошечный китёнок. При каждом его вздохе над морем проплывало облачко.</p>
+<p>Вдали загудел корабль. Как помочь ему найти берег и не разбудить малыша?</p>
+<button id="a">Позвать светлячков</button> <button id="b">Попросить помощи у волн</button>
+<p role="status" id="end" aria-live="polite">Выберите продолжение.</p></article>
+<h2>Три проекта в работе</h2>
+<p>Ниже — примеры сценариев на вымышленных данных. Они показывают логику проектов без подключения к личным ботам и рабочей базе.</p>
+<details open><summary>01　Школьный помощник · Что делать со сложным вопросом?</summary><p>Ученик присылает фото задачи о дробях. Помощник ищет готовый разбор в базе из 101 примера. Если его нет, подключается GigaChat. Первый вопрос ребёнку может звучать так — «Как разделить один пирог между четырьмя друзьями поровну?»</p><p>Если разбор не удался, вопрос остаётся в очереди для проверки. Взрослый получает отчёт о занятиях.</p></details>
+<details><summary>02　Джарвис · Как работают агенты?</summary><p>Голосовая задача в Telegram — «Проверь, почему бот перестал присылать отчёты». Через пульт проверяю состояние процесса и журнал отправки. Работающий процесс ещё не гарантирует, что сообщение дошло.</p><p>Для исправления выделяю отдельную ветку Git. Агент готовит изменение, затем проверяю результат и решаю, принимать ли правку.</p></details>
+<details><summary>03　Автопарк · Когда планировать ТО?</summary><p>Условный пример расчёта без обращения к ИИ. Следующее ТО запланировано на 60 000 км. Измените пробег, чтобы проверить три ситуации.</p>
+<label>Пробег, км <input id="km" type="number" min="0" max="999999" value="59400"></label><p id="due" aria-live="polite"></p>
+<p>В приложении модель получает пробег, историю заказ-нарядов и сроки ТО. При недоступности внешнего сервиса остаётся расчёт внутри программы.</p>
+<a href="https://autopark-pro.ru/app.html">Открыть демоверсию «Автопарка»</a> · Требуется демодоступ.</details>
+<p><a href="https://7686311-a11y.github.io/Nevtrek112245/">Девять проектов в портфолио →</a></p><footer>Олег Ольховский · Москва</footer>
+<script>
+const el=id=>document.getElementById(id);
+let choice='';
+function render(){
+ const n=el('hero').value.trim()||'Рыжик';
+ el('name').textContent=n;
+ for(const id of ['a','b']) el(id).setAttribute('aria-pressed',String(id===choice));
+ if(choice) el('end').textContent=n+(choice==='a'?' мигнул фонариком. Из камышей взлетели сотни светлячков и выстроились в золотую стрелку. Капитан повернул к причалу. А утром китёнок рассказал, что ему снилось звёздное небо.':' зашептал в ракушку. Волны подхватили шёпот и по очереди хлопнули по сваям причала. На корабле услышали этот ритм и вернулись в гавань. А китёнок во сне тихонько застучал хвостом в такт.');
+}
+for(const id of ['a','b']) el(id).onclick=()=>{choice=id;render()};
+el('hero').oninput=render;render();
+function due(){const k=el('km'),d=60000-k.valueAsNumber;el('due').textContent=!k.value||!k.validity.valid?'Укажите целое число от 0 до 999 999.':d>0?'До ТО осталось '+d+' км.':d===0?'Пора на ТО.':'Срок ТО превышен на '+(-d)+' км.'}
+el('km').oninput=due;due();
+</script></html>
